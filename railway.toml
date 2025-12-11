@@ -1,0 +1,18 @@
+[build]
+builder = "dockerfile"
+dockerfilePath = "Dockerfile"
+
+[build.args]
+# Application (NEXT_PUBLIC_* vars needed at build time)
+NEXT_PUBLIC_APP_URL = "${{NEXT_PUBLIC_APP_URL}}"
+NEXT_PUBLIC_NEXT_API_URL = "${{NEXT_PUBLIC_NEXT_API_URL}}"
+NEXT_PUBLIC_API_BASE_URL = "${{NEXT_PUBLIC_API_BASE_URL}}"
+
+# Clerk Auth
+NEXT_PUBLIC_CLERK_PUBLISHABLE_KEY = "${{NEXT_PUBLIC_CLERK_PUBLISHABLE_KEY}}"
+
+[deploy]
+healthcheckPath = "/api/health"
+healthcheckTimeout = 300
+restartPolicyType = "on_failure"
+restartPolicyMaxRetries = 3
